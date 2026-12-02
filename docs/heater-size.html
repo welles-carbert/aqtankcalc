@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquarium Heater Size Calculator (Watts per Gallon &amp; Room Delta) — Practical Tank Math</title>
+  <meta name="description" content="Find what size heater you need for a 10, 20, 40, or 75 gallon aquarium based on tank volume and how cold your room gets in winter." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-title">Practical Tank Math</a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="index.html">All calculators</a>
+        <a href="tank-volume.html">Tank volume</a>
+        <a href="heater-size.html" aria-current="page">Heater size</a>
+        <a href="substrate.html">Substrate</a>
+        <a href="water-change.html">Water change</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Aquarium Heater Size Calculator</h1>
+    <p class="lead">
+      A heater does not care how warm your house is in July—it has to hold your tank steady on the coldest night in January. Enter your water volume and the lowest temperature your room drops to.
+    </p>
+
+    <!-- AD SPOT: heater-size-top -->
+    <div class="ad-spot" aria-label="Advertisement placeholder">
+      <!-- AD SPOT -->
+      Ad spot (top calculator banner)
+    </div>
+
+    <div class="calc-workspace">
+      <form id="heater-size-form" class="panel" onsubmit="return false;">
+        <div class="unit-toggle" role="group" aria-label="Unit system">
+          <button type="button" id="unit-us" class="active">US (gallons &amp; °F)</button>
+          <button type="button" id="unit-metric">Metric (litres &amp; °C)</button>
+        </div>
+
+        <div class="field-group">
+          <label for="hs-volume">Tank water volume (<span id="vol-unit-label">US gallons</span>)</label>
+          <input type="number" id="hs-volume" value="40" min="1" step="1" />
+        </div>
+
+        <div class="field-group">
+          <label for="hs-room">Coldest room temperature (<span class="temp-unit-label">°F</span>)</label>
+          <input type="number" id="hs-room" value="68" step="1" />
+          <span class="field-hint">Think overnight winter thermostat setback or a cool basement.</span>
+        </div>
+
+        <div class="field-group">
+          <label for="hs-target">Target aquarium temperature (<span class="temp-unit-label">°F</span>)</label>
+          <input type="number" id="hs-target" value="78" step="1" />
+          <span class="field-hint">Most tropical community fish do best around 76–78°F (24.5–25.5°C).</span>
+        </div>
+
+        <div class="field-group">
+          <label for="hs-lid">Tank cover / hood type</label>
+          <select id="hs-lid">
+            <option value="glass_hood">Fitted glass canopy or plastic hood</option>
+            <option value="open_top">Open top / mesh screen lid (higher heat loss)</option>
+          </select>
+        </div>
+      </form>
+
+      <section class="panel-results" aria-live="polite">
+        <span class="stat-label">Recommended Heater Wattage</span>
+        <div class="result-primary" id="res-heater-main">200W single (or 2 × 100W)</div>
+        <p style="font-size:0.9rem; margin-bottom:10px;">
+          On tanks 40 gallons and larger, splitting the wattage across two smaller heaters protects your fish if one heater ever fails stuck on.
+        </p>
+
+        <div class="result-grid">
+          <div class="stat-item">
+            <span class="stat-label">Temperature lift needed</span>
+            <span class="stat-value" id="res-heater-delta">+10°F (+5.6°C)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Raw heating demand</span>
+            <span class="stat-value" id="res-heater-raw">200W (5.0 W/gal)</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="math-box">
+      <h2>How the math works in plain words</h2>
+      <p>
+        The common "5 watts per gallon" shop rule assumes you are lifting water temperature about <strong>10°F (5.5°C) above room temperature</strong> in a covered glass tank. If the room is warmer, 3.5 watts per gallon is plenty; if the tank is in a 60°F basement or has an open top losing steam, you need closer to 6.5–7.5 watts per gallon.
+      </p>
+      <ol id="res-steps"></ol>
+    </section>
+
+    <div class="honest-note">
+      <strong>Honest caveat on manufacturer ratings:</strong>
+      Heater efficiency and thermostat accuracy vary by product and glass thickness. Always check the manufacturer's gallon rating chart on the box before buying, and never rely on a heater's printed dial alone—verify the actual water temperature with a separate $3 glass or digital thermometer on the opposite end of the tank.
+    </div>
+
+    <!-- AD SPOT: heater-size-mid -->
+    <div class="ad-spot" aria-label="Advertisement placeholder">
+      <!-- AD SPOT -->
+      Ad spot (in-content banner)
+    </div>
+
+    <section>
+      <h2>What to buy for safe aquarium heating</h2>
+      <div class="disclosure-box">
+        <strong>Affiliate disclosure:</strong> Some links below are Amazon Associates links (Pet Products category). If you buy through them, this site may earn a small commission at no extra cost to you. See our full <a href="affiliate-disclosure.html">affiliate disclosure</a>.
+      </div>
+      <ul>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Adjustable submersible aquarium heater (Eheim Jager / Fluval):</strong> Stick to thick borosilicate glass or titanium rods with a proven thermostat. <a href="https://www.amazon.com/s?k=eheim+jager+aquarium+heater&tag=practicaltank-20" rel="nofollow sponsored">Check submersible aquarium heaters on Amazon</a>
+        </li>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Plug-in external temperature controller (Inkbird):</strong> The best $35 insurance policy in fishkeeping. Your heater plugs into the controller, and if the heater's internal relay ever welds shut, the controller cuts power before the tank overheats. <a href="https://www.amazon.com/s?k=inkbird+aquarium+temperature+controller&tag=practicaltank-20" rel="nofollow sponsored">Check Inkbird aquarium controllers on Amazon</a>
+        </li>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Simple glass alcohol thermometer:</strong> Mount it at the far end of the tank away from the heater to confirm circulation is warming the whole tank evenly. <a href="https://www.amazon.com/s?k=glass+aquarium+thermometer&tag=practicaltank-20" rel="nofollow sponsored">Check glass tank thermometers on Amazon</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>Practical Tank Math — Built for home fish keepers.</div>
+      <nav class="footer-links" aria-label="Trust and policy links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="calculators.js"></script>
+  <script>window.initHeaterSizeCalc();</script>
+</body>
+</html>

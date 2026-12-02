@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquarium Water Change Calculator (Gallons, Buckets &amp; Nitrate Dilution) — Practical Tank Math</title>
+  <meta name="description" content="Calculate how many gallons or litres to remove for an aquarium water change, and see how repeated water changes lower nitrates or pollutants over time." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-title">Practical Tank Math</a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="index.html">All calculators</a>
+        <a href="tank-volume.html">Tank volume</a>
+        <a href="heater-size.html">Heater size</a>
+        <a href="substrate.html">Substrate</a>
+        <a href="water-change.html" aria-current="page">Water change</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Aquarium Water Change &amp; Dilution Calculator</h1>
+    <p class="lead">
+      Work out how many gallons (and how many trips with a 5-gallon bucket) a water change takes, and see why four 25% water changes do not remove 100% of a pollutant.
+    </p>
+
+    <!-- AD SPOT: water-change-top -->
+    <div class="ad-spot" aria-label="Advertisement placeholder">
+      <!-- AD SPOT -->
+      Ad spot (top calculator banner)
+    </div>
+
+    <div class="calc-workspace">
+      <form id="water-change-form" class="panel" onsubmit="return false;">
+        <div class="unit-toggle" role="group" aria-label="Unit system">
+          <button type="button" id="unit-us" class="active">US (gallons)</button>
+          <button type="button" id="unit-metric">Metric (litres)</button>
+        </div>
+
+        <div class="field-group">
+          <label for="wc-volume">Real net tank water volume (<span id="vol-unit-label">US gallons</span>)</label>
+          <input type="number" id="wc-volume" value="40" min="1" step="1" />
+        </div>
+
+        <div class="field-group">
+          <label for="wc-percent">Water change percentage (%)</label>
+          <input type="number" id="wc-percent" value="25" min="5" max="90" step="5" />
+          <span class="field-hint">20% to 30% weekly is the gold standard for keeping water chemistry steady.</span>
+        </div>
+
+        <div class="field-group">
+          <label for="wc-ppm">Starting pollutant / nitrate level (ppm)</label>
+          <input type="number" id="wc-ppm" value="40" min="0" step="1" />
+          <span class="field-hint">Most freshwater keepers aim to keep nitrates under 20–40 ppm.</span>
+        </div>
+
+        <div class="field-group">
+          <label for="wc-count">Number of changes in a row</label>
+          <input type="number" id="wc-count" value="4" min="1" max="10" step="1" />
+        </div>
+      </form>
+
+      <section class="panel-results" aria-live="polite">
+        <span class="stat-label">Water to Remove &amp; Replace Each Change</span>
+        <div class="result-primary" id="res-wc-main">10 US gallons (37.9 L)</div>
+        <p style="font-size:0.9rem; margin-bottom:10px;">
+          Always match replacement tap water within a couple of degrees of your tank temperature and add dechlorinator.
+        </p>
+
+        <div class="result-grid">
+          <div class="stat-item">
+            <span class="stat-label">5-gallon bucket trips</span>
+            <span class="stat-value" id="res-wc-buckets">~2.4 standard 5-gal buckets</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Pollutant after series</span>
+            <span class="stat-value" id="res-wc-final">12.7 ppm after 4 changes</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="math-box">
+      <h2>Step-by-step dilution schedule (assuming 0 ppm in tap water)</h2>
+      <p>
+        Every time you remove 25% of the water, you leave 75% (0.75) of the dissolved nitrate behind. On the next change, you are removing 25% of what was left—plus 25% of the clean water you added last time.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Change Step</th>
+            <th>Before Change (ppm)</th>
+            <th>After Change (ppm)</th>
+          </tr>
+        </thead>
+        <tbody id="wc-schedule-body"></tbody>
+      </table>
+    </section>
+
+    <div class="honest-note">
+      <strong>Shop tip — check your tap water first:</strong>
+      The dilution math above assumes your replacement tap water has 0 ppm nitrate. Some agricultural well water and municipal supplies come out of the faucet with 10 to 20 ppm nitrate already in them. Test your tap water once with your liquid kit so you know your true floor.
+    </div>
+
+    <!-- AD SPOT: water-change-mid -->
+    <div class="ad-spot" aria-label="Advertisement placeholder">
+      <!-- AD SPOT -->
+      Ad spot (in-content banner)
+    </div>
+
+    <section>
+      <h2>What to buy for painless water changes</h2>
+      <div class="disclosure-box">
+        <strong>Affiliate disclosure:</strong> Some links below are Amazon Associates links (Pet Products category). If you buy through them, this site may earn a small commission at no extra cost to you. See our full <a href="affiliate-disclosure.html">affiliate disclosure</a>.
+      </div>
+      <ul>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Faucet-attached water changer hose (Python No Spill Clean and Fill):</strong> If you keep a tank 40 gallons or larger, lugging buckets gets old fast. A sink-adapter hose drains and refills straight from the tap. <a href="https://www.amazon.com/s?k=python+no+spill+clean+and+fill+aquarium&tag=practicaltank-20" rel="nofollow sponsored">Check Python faucet water changers on Amazon</a>
+        </li>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Standard gravel siphon with hand squeeze bulb:</strong> Simple, reliable for 5- to 29-gallon tanks using a dedicated fish-only bucket. <a href="https://www.amazon.com/s?k=aquarium+gravel+vacuum+siphon&tag=practicaltank-20" rel="nofollow sponsored">Check aquarium siphon vacuums on Amazon</a>
+        </li>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Concentrated dechlorinator (Seachem Prime):</strong> When refilling straight from a hose into the tank, dose conditioner for the <em>entire tank volume</em> right before turning the tap on. <a href="https://www.amazon.com/s?k=seachem+prime+500ml&tag=practicaltank-20" rel="nofollow sponsored">Check Seachem Prime on Amazon</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>Practical Tank Math — Built for home fish keepers.</div>
+      <nav class="footer-links" aria-label="Trust and policy links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="calculators.js"></script>
+  <script>window.initWaterChangeCalc();</script>
+</body>
+</html>

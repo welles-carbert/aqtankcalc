@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquarium Volume Calculator (Gallons, Litres &amp; Water Weight) — Practical Tank Math</title>
+  <meta name="description" content="Calculate aquarium volume in US gallons and litres for rectangle, cube, bow-front, and cylinder fish tanks, including real net water volume after gravel and decor." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-title">Practical Tank Math</a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="index.html">All calculators</a>
+        <a href="tank-volume.html" aria-current="page">Tank volume</a>
+        <a href="heater-size.html">Heater size</a>
+        <a href="substrate.html">Substrate</a>
+        <a href="water-change.html">Water change</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Aquarium Tank Volume Calculator</h1>
+    <p class="lead">
+      Measure your tank from glass to glass to find both its brim-full box capacity and its real working water volume once gravel, rocks, driftwood, and filter equipment go in.
+    </p>
+
+    <!-- AD SPOT: tank-volume-top -->
+    <div class="ad-spot" aria-label="Advertisement placeholder">
+      <!-- AD SPOT -->
+      Ad spot (top calculator banner)
+    </div>
+
+    <div class="calc-workspace">
+      <form id="tank-volume-form" class="panel" onsubmit="return false;">
+        <div class="unit-toggle" role="group" aria-label="Unit system">
+          <button type="button" id="unit-us" class="active">US (inches &amp; gallons)</button>
+          <button type="button" id="unit-metric">Metric (cm &amp; litres)</button>
+        </div>
+
+        <div class="field-group">
+          <label for="tv-shape">Tank shape</label>
+          <select id="tv-shape">
+            <option value="rectangle">Rectangle (standard box)</option>
+            <option value="cube">Cube (equal sides)</option>
+            <option value="bowfront">Bow front (curved front glass)</option>
+            <option value="cylinder">Cylinder / column</option>
+          </select>
+        </div>
+
+        <div class="field-group" id="group-length">
+          <label for="tv-length">Length / side (<span class="dim-unit">inches</span>)</label>
+          <input type="number" id="tv-length" value="36" min="1" step="0.5" />
+        </div>
+
+        <div class="field-group" id="group-width">
+          <label for="tv-width">Side width (<span class="dim-unit">inches</span>)</label>
+          <input type="number" id="tv-width" value="18" min="1" step="0.5" />
+        </div>
+
+        <div class="field-group" id="group-center-width" style="display:none;">
+          <label for="tv-center-width">Center bow width (<span class="dim-unit">inches</span>)</label>
+          <input type="number" id="tv-center-width" value="21" min="1" step="0.5" />
+          <span class="field-hint">Measure from the back glass out to the widest middle point of the curved front glass.</span>
+        </div>
+
+        <div class="field-group" id="group-diameter" style="display:none;">
+          <label for="tv-diameter">Diameter across circle (<span class="dim-unit">inches</span>)</label>
+          <input type="number" id="tv-diameter" value="20" min="1" step="0.5" />
+        </div>
+
+        <div class="field-group" id="group-height">
+          <label for="tv-height">Height (<span class="dim-unit">inches</span>)</label>
+          <input type="number" id="tv-height" value="16" min="1" step="0.5" />
+        </div>
+
+        <div class="field-group">
+          <label for="tv-disp">Substrate &amp; decor displacement (%)</label>
+          <input type="number" id="tv-disp" value="15" min="0" max="50" step="1" />
+          <span class="field-hint">15% is a good shop average for a 2-inch gravel bed, a couple of rocks, and keeping the water 1 inch below the top rim.</span>
+        </div>
+      </form>
+
+      <section class="panel-results" aria-live="polite">
+        <span class="stat-label">Estimated Real Water Volume (Net)</span>
+        <div class="result-primary" id="res-net-main">38.2 US gallons (144.5 L)</div>
+        <p style="font-size:0.9rem; margin-bottom:10px;">
+          Use this lower net number when dosing medications, water conditioner, or fertilizers so you do not overdose your fish.
+        </p>
+
+        <div class="result-grid">
+          <div class="stat-item">
+            <span class="stat-label">Brim-full gross volume</span>
+            <span class="stat-value" id="res-gross">44.9 gal / 170.0 L</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Water weight alone</span>
+            <span class="stat-value" id="res-weight">319 lbs / 145 kg</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="math-box">
+      <h2>How the math works in plain words</h2>
+      <p>
+        One US gallon of water takes up exactly <strong>231 cubic inches</strong> (and one litre takes up <strong>1,000 cubic centimeters</strong>). One US gallon of fresh water weighs <strong>8.34 pounds</strong> (1 litre weighs 1 kilogram).
+      </p>
+      <ol id="res-steps"></ol>
+    </section>
+
+    <div class="honest-note">
+      <strong>Why we do not estimate fish counts from your gallon total:</strong>
+      Many sites multiply your tank's gallons by the old "one inch of fish per gallon" rule. Please ignore that rule. It treats a slim 2-inch ember tetra the same as a bulky, territorial cichlid, ignores swimming length, and ignores filtration capacity. Instead, pick fish whose adult length suits your tank's <em>length and footprint</em>, and use a liquid test kit to see how fast nitrates climb each week.
+    </div>
+
+    <!-- AD SPOT: tank-volume-mid -->
+    <div class="ad-spot" aria-label="Advertisement placeholder">
+      <!-- AD SPOT -->
+      Ad spot (in-content banner)
+    </div>
+
+    <section>
+      <h2>What to buy for a new tank setup</h2>
+      <div class="disclosure-box">
+        <strong>Affiliate disclosure:</strong> Some links below are Amazon Associates links (Pet Products category). If you buy through them, this site may earn a small commission at no extra cost to you. See our full <a href="affiliate-disclosure.html">affiliate disclosure</a>.
+      </div>
+      <ul>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Tap water dechlorinator (water conditioner):</strong> Always treat tap water for chlorine and chloramines before it touches a cycled filter. <a href="https://www.amazon.com/s?k=seachem+prime+water+conditioner&tag=practicaltank-20" rel="nofollow sponsored">Check liquid water conditioners on Amazon</a>
+        </li>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>High-density foam leveling mat (for rimless tanks):</strong> Rimless flat-bottom tanks need a closed-cell neoprene mat underneath so a tiny grit of sand does not crack the bottom pane. <a href="https://www.amazon.com/s?k=aquarium+leveling+mat&tag=practicaltank-20" rel="nofollow sponsored">Check aquarium leveling mats on Amazon</a>
+        </li>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Liquid freshwater master test kit:</strong> Paper test strips guess wildly and often miss ammonia completely. A liquid drop kit lasts for hundreds of tests. <a href="https://www.amazon.com/s?k=api+freshwater+master+test+kit&tag=practicaltank-20" rel="nofollow sponsored">Check liquid master test kits on Amazon</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>Practical Tank Math — Built for home fish keepers.</div>
+      <nav class="footer-links" aria-label="Trust and policy links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="calculators.js"></script>
+  <script>window.initTankVolumeCalc();</script>
+</body>
+</html>

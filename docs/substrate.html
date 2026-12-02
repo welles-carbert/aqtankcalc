@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquarium Substrate Calculator (Gravel &amp; Sand Pounds &amp; Bags) — Practical Tank Math</title>
+  <meta name="description" content="Calculate how many pounds, kilograms, and 20-lb bags of aquarium gravel, sand, or planted aquasoil you need for your tank's footprint and depth." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-title">Practical Tank Math</a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="index.html">All calculators</a>
+        <a href="tank-volume.html">Tank volume</a>
+        <a href="heater-size.html">Heater size</a>
+        <a href="substrate.html" aria-current="page">Substrate</a>
+        <a href="water-change.html">Water change</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Aquarium Substrate Calculator (Gravel, Sand &amp; Soil)</h1>
+    <p class="lead">
+      How much gravel or sand a tank needs has nothing to do with how tall the tank is—only the bottom footprint (length × width) and how deep you want the bed.
+    </p>
+
+    <!-- AD SPOT: substrate-top -->
+    <div class="ad-spot" aria-label="Advertisement placeholder">
+      <!-- AD SPOT -->
+      Ad spot (top calculator banner)
+    </div>
+
+    <div class="calc-workspace">
+      <form id="substrate-form" class="panel" onsubmit="return false;">
+        <div class="unit-toggle" role="group" aria-label="Unit system">
+          <button type="button" id="unit-us" class="active">US (inches &amp; lbs)</button>
+          <button type="button" id="unit-metric">Metric (cm &amp; kg)</button>
+        </div>
+
+        <div class="field-group">
+          <label for="sub-type">Substrate material</label>
+          <select id="sub-type">
+            <option value="gravel">Standard Pea Gravel (~96 lbs/cu ft)</option>
+            <option value="sand">Fine Aquarium Sand (~105 lbs/cu ft)</option>
+            <option value="aquasoil">Baked Planted Tank Aquasoil (~72 lbs/cu ft)</option>
+            <option value="crushed_coral">Crushed Coral / Aragonite (~92 lbs/cu ft)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="sub-length">Tank bottom length (<span class="dim-unit">inches</span>)</label>
+          <input type="number" id="sub-length" value="36" min="1" step="0.5" />
+        </div>
+
+        <div class="field-group">
+          <label for="sub-width">Tank bottom width (<span class="dim-unit">inches</span>)</label>
+          <input type="number" id="sub-width" value="18" min="1" step="0.5" />
+        </div>
+
+        <div class="field-group">
+          <label for="sub-depth">Target substrate depth (<span class="dim-unit">inches</span>)</label>
+          <input type="number" id="sub-depth" value="2" min="0.25" step="0.25" />
+          <span class="field-hint">1 to 1.5 inches is plenty for a fish-only tank; aim for 2 to 2.5 inches if planting rooted stem or sword plants.</span>
+        </div>
+      </form>
+
+      <section class="panel-results" aria-live="polite">
+        <span class="stat-label">Total Dry Substrate Needed</span>
+        <div class="result-primary" id="res-sub-main">72 lbs (32.7 kg)</div>
+        <p style="font-size:0.9rem; margin-bottom:10px;">
+          If you want to slope the bed higher in the back for depth perspective, use the average depth across the tank.
+        </p>
+
+        <div class="result-grid">
+          <div class="stat-item">
+            <span class="stat-label">Bags to pick up</span>
+            <span class="stat-value" id="res-sub-bags">4 × 20-lb bags (or 15 × 5-lb)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Dry volume</span>
+            <span class="stat-value" id="res-sub-vol">21.2 L dry volume</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="math-box">
+      <h2>How the math works in plain words</h2>
+      <p>
+        Forget the old "1 pound of gravel per gallon" shortcut—a tall, skinny 37-gallon tank and a short, wide 20-gallon long have almost the exact same floor area! Instead, we calculate the exact cubic volume of the bottom layer and multiply by the dry bulk density of the material.
+      </p>
+      <ol id="res-steps"></ol>
+    </section>
+
+    <div class="honest-note">
+      <strong>Honest note on bulk density &amp; rinsing:</strong>
+      Dry bulk density varies by grain shape and manufacturer (porous baked aquasoil is much lighter per bag than solid quartz sand; many aquasoils are sold in 9-litre volume bags rather than 20-lb weight bags). Check the manufacturer bag coverage chart before buying. Always rinse standard gravel and sand in a 5-gallon bucket outdoors until the water runs clear—<em>never</em> rinse baked clay aquasoil, or it will turn to mud.
+    </div>
+
+    <!-- AD SPOT: substrate-mid -->
+    <div class="ad-spot" aria-label="Advertisement placeholder">
+      <!-- AD SPOT -->
+      Ad spot (in-content banner)
+    </div>
+
+    <section>
+      <h2>What to buy for your substrate bed</h2>
+      <div class="disclosure-box">
+        <strong>Affiliate disclosure:</strong> Some links below are Amazon Associates links (Pet Products category). If you buy through them, this site may earn a small commission at no extra cost to you. See our full <a href="affiliate-disclosure.html">affiliate disclosure</a>.
+      </div>
+      <ul>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Natural inert aquarium gravel or silica sand (CaribSea Super Naturals):</strong> Safe for all freshwater fish and won't alter your pH. <a href="https://www.amazon.com/s?k=caribsea+super+naturals+aquarium+sand&tag=practicaltank-20" rel="nofollow sponsored">Check natural aquarium sand &amp; gravel on Amazon</a>
+        </li>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Root tabs for planted gravel/sand beds:</strong> Inert sand and gravel contain zero nutrients out of the bag. Push a fertilizer tab under heavy root feeders like Amazon swords and crypts. <a href="https://www.amazon.com/s?k=aquarium+root+tabs+fertilizer&tag=practicaltank-20" rel="nofollow sponsored">Check planted tank root tabs on Amazon</a>
+        </li>
+        <li>
+          <!-- AFFILIATE LINK -->
+          <strong>Gravel vacuum siphon tube:</strong> Essential for lifting mulm out of gravel without sucking the stones up the hose. <a href="https://www.amazon.com/s?k=python+pro+clean+gravel+washer+siphon&tag=practicaltank-20" rel="nofollow sponsored">Check aquarium gravel siphons on Amazon</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>Practical Tank Math — Built for home fish keepers.</div>
+      <nav class="footer-links" aria-label="Trust and policy links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="calculators.js"></script>
+  <script>window.initSubstrateCalc();</script>
+</body>
+</html>

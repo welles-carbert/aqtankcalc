@@ -1,0 +1,6 @@
+{
+  "name": "Practical Tank Math — Home Aquarium Calculators",
+  "description": "Free, plain-English aquarium calculators for tank volume, heater wattage, gravel and sand substrate weight, and water change dilution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
