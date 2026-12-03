@@ -18,6 +18,8 @@
 
   function r1(n) { return Math.round(n * 10) / 10; }
   function r2(n) { return Math.round(n * 100) / 100; }
+  // Read a number from an input. Falls back only when the box is empty or not a number, so a real 0 stays 0.
+  function num(el, fallback) { var v = parseFloat(el.value); return isNaN(v) ? fallback : v; }
 
   // 1. TANK VOLUME CALCULATOR
   window.initTankVolumeCalc = function () {
@@ -56,7 +58,7 @@
       var cw = toIn(parseFloat(cwidEl.value) || 0);
       var h = toIn(parseFloat(hgtEl.value) || 0);
       var d = toIn(parseFloat(diaEl.value) || 0);
-      var disp = Math.min(Math.max(parseFloat(dispEl.value) || 15, 0), 60);
+      var disp = Math.min(Math.max(num(dispEl, 15), 0), 60);
 
       var cuIn = 0;
       var steps = [];
@@ -135,11 +137,19 @@
     var lidEl = document.getElementById('hs-lid');
 
     function compute() {
-      var rawVol = Math.max(1, parseFloat(volEl.value) || 1);
+      var rawVol = Math.max(0, num(volEl, 0));
+      var listEl = document.getElementById('res-steps');
+      if (rawVol <= 0) {
+        document.getElementById('res-heater-main').textContent = 'Enter your tank volume';
+        document.getElementById('res-heater-delta').textContent = '–';
+        document.getElementById('res-heater-raw').textContent = '–';
+        listEl.innerHTML = '';
+        return;
+      }
       var gal = unit === 'us' ? rawVol : rawVol / LITRES_PER_GAL;
       var litres = gal * LITRES_PER_GAL;
-      var room = parseFloat(roomEl.value) || 68;
-      var target = parseFloat(targetEl.value) || 78;
+      var room = num(roomEl, unit === 'us' ? 68 : 20);
+      var target = num(targetEl, unit === 'us' ? 78 : 25.5);
       var deltaF = unit === 'us' ? Math.max(0, target - room) : Math.max(0, target - room) * 1.8;
       var deltaC = deltaF / 1.8;
 
@@ -150,16 +160,28 @@
       if (lidEl.value === 'open_top') wpg += 1.0;
 
       var rawWatts = Math.round(gal * wpg);
-      var recSingle = 300;
-      for (var i = 0; i < HEATER_SIZES.length; i++) {
-        if (HEATER_SIZES[i] >= rawWatts) { recSingle = HEATER_SIZES[i]; break; }
+      var BIGGEST = HEATER_SIZES[HEATER_SIZES.length - 1];
+      function nextSize(w) {
+        for (var i = 0; i < HEATER_SIZES.length; i++) { if (HEATER_SIZES[i] >= w) return HEATER_SIZES[i]; }
+        return null;
       }
-      var splitEach = 100;
-      for (var j = 0; j < HEATER_SIZES.length; j++) {
-        if (HEATER_SIZES[j] >= rawWatts / 2) { splitEach = HEATER_SIZES[j]; break; }
+      var recSingle = nextSize(rawWatts);
+      var splitEach = nextSize(rawWatts / 2);
+      var mainText, sizeStep;
+      if (splitEach === null) {
+        // Too much for two of the biggest common heaters: split across several 300W units.
+        var count = Math.ceil(rawWatts / 300);
+        mainText = count + ' × 300W heaters';
+        sizeStep = 'That is more than two ' + BIGGEST + 'W heaters can cover, so split it across ' + count + ' × 300W heaters spread around the tank (' + (count * 300) + 'W total).';
+      } else if (recSingle === null) {
+        mainText = '2 × ' + splitEach + 'W';
+        sizeStep = 'No common single heater is that big, so use two ' + splitEach + 'W heaters.';
+      } else {
+        mainText = recSingle + 'W single (or 2 × ' + splitEach + 'W)';
+        sizeStep = 'Next standard heater size up: ' + recSingle + 'W (or two ' + splitEach + 'W heaters so neither one can boil the tank alone if a relay sticks).';
       }
 
-      document.getElementById('res-heater-main').textContent = recSingle + 'W single (or 2 × ' + splitEach + 'W)';
+      document.getElementById('res-heater-main').textContent = mainText;
       document.getElementById('res-heater-delta').textContent = '+' + r1(deltaF) + '°F (+' + r1(deltaC) + '°C)';
       document.getElementById('res-heater-raw').textContent = rawWatts + 'W (' + wpg.toFixed(1) + ' W/gal)';
 
@@ -167,9 +189,8 @@
         'Temperature lift: tank needs to stay ' + r1(deltaF) + '°F (' + r1(deltaC) + '°C) warmer than the room.',
         'At that difference with ' + (lidEl.value === 'open_top' ? 'an open top' : 'a glass lid/hood') + ', budget ' + wpg.toFixed(1) + ' watts per US gallon.',
         r1(gal) + ' US gallons (' + r1(litres) + ' L) × ' + wpg.toFixed(1) + ' W/gal = ' + rawWatts + ' watts raw heat demand.',
-        'Next standard heater size up: ' + recSingle + 'W (or two ' + splitEach + 'W heaters so neither one can boil the tank alone if a relay sticks).'
+        sizeStep
       ];
-      var listEl = document.getElementById('res-steps');
       listEl.innerHTML = '';
       steps.forEach(function (st) {
         var li = document.createElement('li');
@@ -285,12 +306,12 @@
     var countEl = document.getElementById('wc-count');
 
     function compute() {
-      var rawVol = Math.max(1, parseFloat(volEl.value) || 40);
+      var rawVol = Math.max(0, num(volEl, 40));
       var gal = unit === 'us' ? rawVol : rawVol / LITRES_PER_GAL;
       var litres = gal * LITRES_PER_GAL;
-      var pct = Math.min(Math.max(parseFloat(pctEl.value) || 25, 5), 90);
-      var startPpm = Math.max(0, parseFloat(ppmEl.value) || 40);
-      var count = Math.min(Math.max(parseInt(countEl.value, 10) || 4, 1), 10);
+      var pct = Math.min(Math.max(num(pctEl, 25), 5), 90);
+      var startPpm = Math.max(0, num(ppmEl, 40));
+      var count = Math.min(Math.max(Math.round(num(countEl, 4)), 1), 10);
 
       var remGal = gal * (pct / 100);
       var remL = litres * (pct / 100);
